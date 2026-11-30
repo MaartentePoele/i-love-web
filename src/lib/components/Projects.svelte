@@ -36,43 +36,32 @@
   section {
     display: grid;
     gap: 0.5rem;
-    padding: 1.5rem 0;
 
     h3 {
       font-size: var(--font-l);
       color: var(--content);
-      margin-left: 1rem;
     }
 
     article {
-      border-radius: 0.5rem;
       display: grid;
-      grid-template-columns: 1rem 1fr 1rem;
-      row-gap: 0.5rem;
-      cursor: pointer;
-      transition: var(--transition-fast);
-
-      /* Puts everything in the center column */
-      & > * {
-        grid-column: 2;
-      }
 
       .project-preview {
         aspect-ratio: 16 / 9;
         background-color: var(--bg-light);
-        grid-column: 1 / -1;
-        /* border: 1px solid red; */
+        border-radius: 0.75rem;
       }
 
       h4 {
         color: var(--content);
         font-size: var(--font-m);
+        padding-top: 0.5rem;
       }
 
       ul {
         display: flex;
         gap: 0.5rem;
         list-style: none;
+        padding: 0.5rem 0;
 
         li {
           background-color: var(--bg-light);

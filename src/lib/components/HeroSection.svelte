@@ -4,13 +4,13 @@
 
 <section>
   <header>
+    <h1>Maarten te Poele</h1>
+    <h2>Frontend Developer</h2>
     <img
       class="profile-picture"
       src={profilePicture}
       alt="Profielfoto van Maarten te Poele"
     />
-    <h1>Maarten te Poele</h1>
-    <h2>Frontend Developer</h2>
   </header>
 
   <p>
@@ -74,19 +74,14 @@
     flex-direction: column;
     gap: 1rem;
     container-type: inline-size;
-    padding: 1.5rem 1rem;
 
     header {
       display: grid;
       grid-template-columns: max-content 1fr;
-
+      column-gap: 0.5rem;
       grid-template-areas:
         "profile-picture name"
         "profile-picture job-title";
-
-      @container (width > 281px) {
-        column-gap: 1rem;
-      }
 
       img {
         width: clamp(4rem, 20cqw, 8rem);
@@ -118,7 +113,7 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.5rem;
 
       a {
         color: var(--content-muted);

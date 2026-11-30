@@ -23,7 +23,8 @@
 
 <style>
   section {
-    padding: 1.5rem 1rem;
+    display: grid;
+    gap: 0.5rem;
 
     h3 {
       font-size: var(--font-l);

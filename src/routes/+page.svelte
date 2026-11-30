@@ -11,3 +11,11 @@
   <TechStack />
   <Education />
 </main>
+
+<style>
+  main {
+    display: grid;
+    padding: 0 1rem;
+    gap: 2rem;
+  }
+</style>

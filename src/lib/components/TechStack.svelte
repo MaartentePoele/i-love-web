@@ -28,7 +28,6 @@
   section {
     display: grid;
     gap: 0.5rem;
-    padding: 1.5rem 1rem;
     container-type: inline-size;
 
     h3 {
