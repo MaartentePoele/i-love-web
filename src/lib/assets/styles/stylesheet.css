@@ -23,7 +23,8 @@ html {
   --content-inverted: light-dark(oklch(0.96 0 0), oklch(0.15 0 0));
   --content-inverted-muted: light-dark(oklch(0.76 0 0), oklch(0.4 0 0));
 
-  --font-xs: 0.75rem;
+  --font-xxs: 0.75rem;
+  --font-xs: 0.875rem;
   --font-s: 1rem;
   --font-m: 1.25rem;
   --font-l: 1.5rem;
