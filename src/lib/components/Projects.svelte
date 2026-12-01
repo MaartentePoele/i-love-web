@@ -1,14 +1,13 @@
+<script>
+  import africanAir from "#lib/assets/images/african-air.png";
+</script>
+
 <section>
   <h3>Projects</h3>
   <article>
-    <div class="project-preview"></div>
+    <img class="project-preview" src={africanAir} alt="" />
     <h4>Project title</h4>
     <p>Description made a little bit longer so that it spans multiple lines.</p>
-    <ul>
-      <li>HTML</li>
-      <li>CSS</li>
-      <li>JavaScript</li>
-    </ul>
     <div class="project-link-wrapper">
       <a href="">
         <svg class="website-icon">
@@ -46,29 +45,15 @@
       display: grid;
 
       .project-preview {
-        aspect-ratio: 16 / 9;
         background-color: var(--bg-light);
         border-radius: 0.75rem;
+        max-width: 100%;
       }
 
       h4 {
         color: var(--content);
         font-size: var(--font-m);
         padding-top: 0.5rem;
-      }
-
-      ul {
-        display: flex;
-        gap: 0.5rem;
-        list-style: none;
-        padding: 0.5rem 0;
-
-        li {
-          background-color: var(--bg-light);
-          border-radius: 99rem;
-          padding: 0.25rem 0.5rem;
-          font-size: var(--font-xs);
-        }
       }
 
       .project-link-wrapper {
