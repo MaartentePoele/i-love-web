@@ -1,23 +1,51 @@
 <script>
   import { onMount } from "svelte";
+  import gsap from "gsap";
+  import { MorphSVGPlugin } from "gsap/MorphSVGPlugin";
+
+  gsap.registerPlugin(MorphSVGPlugin);
 
   onMount(() => {
     const html = document.documentElement;
+
+    MorphSVGPlugin.convertToPath(".sun-circle");
+
     if (window.matchMedia("(prefers-color-scheme: light)").matches) {
       html.classList.add("light");
+
+      gsap.set(".sun-circle", { morphSVG: ".moon-icon" });
+      gsap.set(".sun-rays", { opacity: 0 });
     } else {
       html.classList.add("dark");
     }
+
+    html.classList.add("gsap-ready");
   });
 
   function toggleTheme() {
     const html = document.documentElement;
-    html.classList.toggle("light");
+    const isLight = html.classList.toggle("light");
     html.classList.toggle("dark");
+
+    let circleDuration = 0.5;
+    let raysDuration = 0.25;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      circleDuration = 0;
+      raysDuration = 0;
+    }
+
+     if (isLight) {
+      gsap.to(".sun-circle", {duration: circleDuration, morphSVG: ".moon-icon"});
+      gsap.to(".sun-rays",  {duration: raysDuration, opacity: 0});
+    } else {
+      gsap.to(".sun-circle", {duration: circleDuration, morphSVG: ".sun-circle"});
+      gsap.to(".sun-rays", {duration: raysDuration, opacity: 1});
+    }
   }
 </script>
 
-<button title="Change theme" id="theme-switch" onclick={toggleTheme}>
+<button title="Toggle colour theme" id="theme-switch" onclick={toggleTheme}>
   <svg
     width="24"
     height="24"
@@ -54,6 +82,7 @@
     border-radius: 0.5rem;
     align-self: start;
     background: none;
+    color: inherit;
 
     svg {
       display: block;
@@ -65,49 +94,26 @@
     }
   }
 
-  @supports (color-scheme: dark light) {
-    button {
-      display: block;
-    }
+  .moon-icon {
+    opacity: 0;
   }
 
   @media (prefers-color-scheme: light) {
-    .sun-circle,
-    .sun-rays {
-      opacity: 0;
-    }
-    .moon-icon {
-      opacity: 1;
+    :global(html:not(.gsap-ready)) {
+      .sun-circle,
+      .sun-rays {
+        opacity: 0;
+      }
+
+      .moon-icon {
+        opacity: 1;
+      }
     }
   }
 
-  @media (prefers-color-scheme: dark) {
-    .sun-circle,
-    .sun-rays {
-      opacity: 1;
-    }
-    .moon-icon {
-      opacity: 0;
-    }
-  }
-
-  :global(html.light) {
-    .sun-circle,
-    .sun-rays {
-      opacity: 0;
-    }
-    .moon-icon {
-      opacity: 1;
-    }
-  }
-
-  :global(html.dark) {
-    .sun-circle,
-    .sun-rays {
-      opacity: 1;
-    }
-    .moon-icon {
-      opacity: 0;
+  @supports (color-scheme: dark light) {
+    button {
+      display: block;
     }
   }
 </style>

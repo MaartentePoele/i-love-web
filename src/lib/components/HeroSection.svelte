@@ -119,7 +119,7 @@
       gap: 0.5rem;
 
       a {
-        color: var(--content-muted);
+        color: var(--content);
         text-decoration: none;
         display: flex;
         align-items: center;
