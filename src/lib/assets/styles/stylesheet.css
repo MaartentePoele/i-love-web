@@ -6,6 +6,7 @@
 
 html {
   color-scheme: light dark;
+  scroll-behavior: smooth;
 
   --primary: light-dark(oklch(0.65 0.15 264), oklch(0.9 0.17 100));
 
@@ -39,8 +40,12 @@ html {
   /* --gradient-l: linear-gradient(0deg, var(--bg), var(--bg-light)); */
 }
 
-html {
-  scroll-behavior: smooth;
+html.light {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
@@ -53,7 +58,7 @@ body {
   font-family: Arial, sans-serif;
 }
 
-svg {
+/* svg {
   width: 1.5rem;
   height: 1.5rem;
 
@@ -62,4 +67,4 @@ svg {
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
+} */

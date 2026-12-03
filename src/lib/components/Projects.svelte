@@ -1,11 +1,10 @@
 <script>
-  import africanairLight from "#lib/assets/images/africanair-light.png";
   import africanairDark from "#lib/assets/images/africanair-dark.png";
 </script>
 
 <section>
   <h3>Projects</h3>
-  <a href="">zie meer
+  <a href="/projects">zie meer
     <svg
       xmlns:xlink="http://www.w3.org/1999/xlink"
       xmlns="http://www.w3.org/2000/svg"
@@ -22,8 +21,7 @@
   >
   <article>
     <picture>
-      <source srcset={africanairDark} media="(prefers-color-scheme: dark)" />
-      <img src={africanairLight} alt="" />
+      <img src={africanairDark} alt="" />
     </picture>
     <h4>Africanair.org</h4>
     <p>

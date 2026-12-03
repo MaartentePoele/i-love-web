@@ -7,9 +7,9 @@
   <nav>
     <a href="/" class:active={page.url.pathname === "/"}>home</a>
     <a href="/about" class:active={page.url.pathname === "/about"}>about</a>
-    <a href="/projects" class:active={page.url.pathname === "/projects"}
-      >projects</a
-    >
+    <a href="/projects" class:active={page.url.pathname === "/projects"}>
+      projects
+    </a>
     <a href="/garden" class:active={page.url.pathname === "/garden"}>garden</a>
   </nav>
 
@@ -40,6 +40,5 @@
 
   .active {
     background-color: var(--bg);
-    color: var(--content);
   }
 </style>

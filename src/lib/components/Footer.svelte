@@ -1,6 +1,6 @@
 <footer>
   <p>Maarten te Poele</p>
-  <a
+  <!-- <a
     title="linkedin link"
     href="https://www.linkedin.com/in/maarten-te-poele-3a7a57332"
   >
@@ -20,7 +20,7 @@
       </path>
       <path d="M9 18c-4.51 2-5-2-7-2"></path>
     </svg>
-  </a>
+  </a> -->
 </footer>
 
 <style>
@@ -29,7 +29,7 @@
     gap: 1rem;
     padding: 1.5rem 1rem;
 
-    a {
+    /* a {
       display: flex;
 
       svg {
@@ -44,6 +44,6 @@
       &:first-child {
         margin-left: auto;
       }
-    }
+    } */
   }
 </style>
