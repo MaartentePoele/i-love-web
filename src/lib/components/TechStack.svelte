@@ -46,7 +46,7 @@
       }
 
       li {
-        border-radius: 0.5rem;
+        border-radius: 0.25rem;
         background-color: var(--bg);
         /* padding: 0.5rem; */
         display: flex;
