@@ -23,7 +23,7 @@
 
     nav {
       display: flex;
-      flex-wrap: balance;
+      flex-wrap: wrap;
 
       a {
         color: var(--content-muted);
