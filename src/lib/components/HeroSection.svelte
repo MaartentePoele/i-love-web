@@ -14,9 +14,10 @@
   </header>
 
   <p>
-    Ik bouw graag ontwerpen pixel-perfect na en maak ze responsive, accessible
-    en performant. Daarnaast denk ik actief mee over het ontwerp, een slimme
-    CSS-structuur en moderne layouts.
+    Ik bouw ontwerpen pixel-perfect na en maak ze responsive, accessible en
+    performant. Daarnaast denk ik graag mee over het ontwerp, een slimme
+    CSS-structuur én experimenteer ik graag met de nieuwste features terwijl de
+    basis voor iedereen blijft werken.
   </p>
 
   <nav>
@@ -48,7 +49,11 @@
       </svg>
       LinkedIn
     </a>
-    <a title="github link" href="https://github.com/MaartentePoele">
+    <a
+      title="github link"
+      href="https://github.com/MaartentePoele"
+      target="_blank"
+    >
       <svg
         xmlns:xlink="http://www.w3.org/1999/xlink"
         xmlns="http://www.w3.org/2000/svg"

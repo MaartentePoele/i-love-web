@@ -6,7 +6,6 @@
 <header class="site-header">
   <nav>
     <a href="/" class:active={page.url.pathname === "/"}>home</a>
-    <a href="/about" class:active={page.url.pathname === "/about"}>about</a>
     <a href="/projects" class:active={page.url.pathname === "/projects"}>
       projects
     </a>
