@@ -66,6 +66,7 @@
     article {
       display: grid;
       grid-column: 1 / 3;
+      container-type: inline-size;
       align-items: center;
       grid-template-columns: 1fr max-content;
       grid-template-areas:
@@ -77,11 +78,17 @@
         grid-area: img;
         margin-bottom: 0.5rem;
         position: relative;
-        
+        margin-inline: -1rem;
+
         img {
           display: block;
           background-color: var(--bg-light);
           max-width: 100%;
+        }
+
+        @container (width > 500px) {
+          overflow: hidden;
+          margin-inline: 0;
           border-radius: 0.75rem;
         }
       }

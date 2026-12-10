@@ -41,7 +41,7 @@
       margin: 0;
       padding: 0;
 
-      @container(width > 400px) {
+      @container (width > 400px) {
         grid-template-columns: 1fr 1fr;
       }
 
