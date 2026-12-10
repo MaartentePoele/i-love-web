@@ -23,38 +23,56 @@
 
     nav {
       display: flex;
-      flex-wrap: wrap;
-
-      &::before {
-        content: "";
-        position: fixed;
-        position-anchor: --link;
-        inset: anchor(inside);
-        background-color: var(--bg);
-        border-radius: 0.5rem;
-        transition: inset 0.3s ease;
-        pointer-events: none;
-      }
-
-      &:not(:has(.active, a:hover, a:focus-visible))::before {
-        display: none;
-      }
+      position: relative;
 
       a {
         color: var(--content-muted);
         text-decoration: none;
         padding: 0.25rem 0.5rem;
         z-index: 1;
+        border-radius: 0.5rem;
 
+        /* Baseline fallback */
         &:hover,
-        &:focus-within {
+        &:focus-visible,
+        &.active {
+          background-color: var(--bg);
+        }
+      }
+
+      /* Progressive enhcement for anchor positioning */
+      @supports (anchor-name: --link) {
+        &::before {
+          content: "";
+          position: absolute;
+          position-anchor: --link;
+          inset: anchor(inside);
+          background-color: var(--bg);
+          border-radius: 0.5rem;
+          transition: inset 0.25s ease;
+          pointer-events: none;
+        }
+
+        /* Anchors to active link when no link is hovered or focused */
+        &:not(:has(a:hover, a:focus-visible)) a.active {
           anchor-name: --link;
+        }
+
+        a {
+          /* Disables baseline fallback */
+          &:hover,
+          &:focus-visible,
+          &.active {
+            background-color: transparent;
+          }
+
+          /* Moves anchor to currently hovered or focused link */
+          &:hover,
+          &:focus-visible {
+            anchor-name: --link;
+          }
         }
       }
     }
-  }
-
-  nav:not(:has(a:hover, a:focus-visible)) a.active {
-    anchor-name: --link;
   }
 </style>
