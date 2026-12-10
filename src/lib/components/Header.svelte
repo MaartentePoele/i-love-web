@@ -25,20 +25,36 @@
       display: flex;
       flex-wrap: wrap;
 
+      &::before {
+        content: "";
+        position: fixed;
+        position-anchor: --link;
+        inset: anchor(inside);
+        background-color: var(--bg);
+        border-radius: 0.5rem;
+        transition: inset 0.3s ease;
+        pointer-events: none;
+      }
+
+      &:not(:has(.active, a:hover, a:focus-visible))::before {
+        display: none;
+      }
+
       a {
         color: var(--content-muted);
         text-decoration: none;
-        border-radius: 0.5rem;
         padding: 0.25rem 0.5rem;
+        z-index: 1;
 
-        &:hover {
-          background-color: var(--bg);
+        &:hover,
+        &:focus-within {
+          anchor-name: --link;
         }
       }
     }
   }
 
-  .active {
-    background-color: var(--bg);
+  nav:not(:has(a:hover, a:focus-visible)) a.active {
+    anchor-name: --link;
   }
 </style>
