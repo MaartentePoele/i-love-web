@@ -40,7 +40,9 @@
       }
 
       /* Progressive enhcement for anchor positioning */
-      @supports (anchor-name: --link) {
+
+      @supports (position-anchor: --link) and (inset: anchor(inside)) and
+        (anchor-name: --link) {
         &::before {
           content: "";
           position: absolute;
@@ -48,8 +50,11 @@
           inset: anchor(inside);
           background-color: var(--bg);
           border-radius: 0.5rem;
-          transition: inset 0.25s ease;
           pointer-events: none;
+
+          @media (prefers-reduced-motion: no-preference) {
+            transition: inset 0.25s ease;
+          }
         }
 
         /* Anchors to active link when no link is hovered or focused */
