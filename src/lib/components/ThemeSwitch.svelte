@@ -47,8 +47,8 @@
     html.classList.toggle("dark");
 
     // Default animation durations in seconds.
-    let circleDuration = 0.5;
-    let raysDuration = 0.25;
+    let circleDuration = 0.3;
+    let raysDuration = 0.15;
 
     // ACCESSIBILITY (a11y):
     // Respect the user's OS-level reduced motion settings. Setting duration to `0` keeps the exact
@@ -128,9 +128,7 @@
     align-self: start;
     background: none;
     color: inherit;
-    transition:
-      background-color 0.25s ease,
-      color 0.25s ease;
+    transition: color 0.15s ease;
 
     svg {
       display: block;
